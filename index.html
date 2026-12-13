@@ -21,7 +21,7 @@
         :root { --logo-a: #8DB4D6; --logo-b: #4F7FAF; --logo-c: #2E4A6B; }
         [data-theme="sage"] { --logo-a: #8DB4D6; --logo-b: #4F7FAF; --logo-c: #2E4A6B; }
         [data-theme="clay-glow"] { --logo-a: #FFB88A; --logo-b: #F06C9B; --logo-c: #7B6CD9; }
-        [data-theme="sorbet"] { --logo-a: #FFB48A; --logo-b: #FF8A65; --logo-c: #3FBFB3; }
+        [data-theme="sorbet"] { --logo-a: #F8C4C2; --logo-b: #E8908F; --logo-c: #2F5A50; }
         :root, [data-theme="sage"] {
             --bg-main: #FBF5EA;
             --bg-app-gradient: linear-gradient(170deg, #F7F1E6 0%, #E9EBEE 48%, #DCE8F3 100%);
@@ -69,27 +69,27 @@
         }
 
         [data-theme="sorbet"] {
-            --bg-main: #FFF7F1;
-            --bg-app-gradient: linear-gradient(170deg, #FFF3EA 0%, #FFF7F2 50%, #E4F6F3 100%);
-            --bg-card: #FFF0E6;
-            --bg-card-soft: rgba(255, 240, 230, 0.82);
-            --bg-outer: #F6E6DA;
-            --border-subtle: #F0DACB;
-            --primary: #0B6B70;
-            --primary-hover: #08555A;
-            --primary-btn-bg: linear-gradient(135deg, #FFB48A 0%, #FF8A65 100%);
-            --primary-btn-text: #1F2A2C;
-            --primary-soft: rgba(255, 138, 101, 0.22);
-            --accent: #FFB48A;
-            --accent-secondary: #6FD0C6;
-            --accent-tertiary: #FF8A65;
-            --text-main: #1F2A2C;
-            --text-muted: #5E6A66;
-            --shadow-tint: rgba(255, 138, 101, 0.28);
+            --bg-main: #FBF6F5;
+            --bg-app-gradient: linear-gradient(170deg, #FBEFEE 0%, #FDF9F7 50%, #ECF0EA 100%);
+            --bg-card: #F6ECEA;
+            --bg-card-soft: rgba(246, 236, 234, 0.84);
+            --bg-outer: #EDE0DE;
+            --border-subtle: #E3D2D0;
+            --primary: #2F5A50;
+            --primary-hover: #244A41;
+            --primary-btn-bg: linear-gradient(135deg, #CF9199 0%, #B7747D 100%);
+            --primary-btn-text: #FFF6F4;
+            --primary-soft: rgba(244, 169, 168, 0.28);
+            --accent: #F4A9A8;
+            --accent-secondary: #9DB8A5;
+            --accent-tertiary: #C57C84;
+            --text-main: #2B2A2C;
+            --text-muted: #7A6F70;
+            --shadow-tint: rgba(200, 130, 135, 0.26);
             --blob-mix: 58%;
-            --nav-active: linear-gradient(135deg, #FFB48A 0%, #FF8A65 100%);
-            --nav-active-text: #1F2A2C;
-            --g-sky-1: #FFE3D2; --g-sky-2: #E4F6F3; --g-hill-1: #BDEBE5; --g-hill-2: #8EDDD3; --g-hill-3: #5CC9BE;
+            --nav-active: linear-gradient(135deg, #CF9199 0%, #B7747D 100%);
+            --nav-active-text: #FFF6F4;
+            --g-sky-1: #F3E3E1; --g-sky-2: #ECF0EA; --g-hill-1: #DCE6DD; --g-hill-2: #C3D4C7; --g-hill-3: #9DB8A5;
         }
 
         * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -184,6 +184,33 @@
         .ob-row { display: flex; align-items: center; gap: 12px; text-align: right; padding: 12px 14px; border-radius: 18px; background: var(--bg-card-soft); border: 1px solid var(--border-subtle); }
         .ob-input { width: 100%; text-align: center; padding: 13px 14px; border-radius: 16px; border: 1px solid var(--border-subtle); background: var(--bg-card); color: var(--text-main); font-size: 16px; outline: none; }
         .ob-input:focus { box-shadow: 0 0 0 3px var(--primary-soft); }
+        /* ---------- מסך כניסה ---------- */
+        .lg-card { width: 100%; max-width: 380px; background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 28px; padding: 28px 22px 22px;
+            box-shadow: 0 18px 50px -18px rgba(40,50,80,.28); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); text-align: center; }
+        .lg-logo { display: flex; justify-content: center; margin: -62px 0 10px; }
+        .lg-logo svg { filter: drop-shadow(0 10px 18px rgba(40,50,80,.25)); }
+        .lg-title { font-size: 24px; font-weight: 700; color: var(--text-main); margin: 0; }
+        .lg-sub { font-size: 13.5px; color: var(--text-muted); margin: 6px 0 18px; line-height: 1.6; }
+        .lg-tabs { display: flex; gap: 4px; padding: 4px; border-radius: 16px; background: var(--bg-card-soft); border: 1px solid var(--border-subtle); margin-bottom: 18px; }
+        .lg-tab { flex: 1; border: 0; background: transparent; padding: 9px 0; border-radius: 12px; font-size: 14px; font-weight: 600; color: var(--text-muted); cursor: pointer; transition: all .2s; font-family: inherit; }
+        .lg-tab.on { background: var(--primary-btn-bg); color: var(--primary-btn-text); box-shadow: 0 6px 16px -8px rgba(0,0,0,.35); }
+        .lg-field { text-align: right; margin-bottom: 13px; }
+        .lg-field label { display: block; font-size: 12.5px; font-weight: 600; color: var(--text-muted); margin: 0 4px 6px; }
+        .lg-wrap { position: relative; }
+        .lg-input { width: 100%; padding: 13px 14px; border-radius: 16px; border: 1px solid var(--border-subtle); background: var(--bg-main); color: var(--text-main);
+            font-size: 16px; outline: none; font-family: inherit; text-align: right; transition: box-shadow .2s, border-color .2s; }
+        .lg-input[type="password"], .lg-input.ltr { direction: ltr; text-align: left; }
+        .lg-input::placeholder { color: var(--text-muted); opacity: .55; }
+        .lg-input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-soft); }
+        .lg-eye { position: absolute; top: 50%; left: 10px; transform: translateY(-50%); border: 0; background: transparent; color: var(--text-muted); padding: 6px; cursor: pointer; display: flex; }
+        .lg-wrap .lg-input.has-eye { padding-left: 42px; }
+        .lg-err { min-height: 0; margin: 2px 0 10px; font-size: 13px; color: #B5483F; background: rgba(181,72,63,.09); border-radius: 12px; padding: 0; transition: all .2s; }
+        .lg-err.show { padding: 9px 12px; }
+        .lg-btn { width: 100%; border: 0; cursor: pointer; font-family: inherit; font-size: 16px; font-weight: 700; padding: 14px; border-radius: 18px;
+            background: var(--primary-btn-bg); color: var(--primary-btn-text); box-shadow: 0 12px 24px -12px rgba(0,0,0,.4); transition: transform .15s; }
+        .lg-btn:active { transform: scale(.98); }
+        .lg-foot { font-size: 11.5px; color: var(--text-muted); margin: 16px 6px 0; line-height: 1.7; opacity: .85; }
+
         .theme-btn-primary {
             background: var(--primary-btn-bg); color: var(--primary-btn-text);
             transition: transform 0.15s ease, opacity 0.2s ease, background 0.35s ease;
@@ -196,7 +223,7 @@
         }
         [data-theme="clay-glow"] .theme-btn-secondary { background: linear-gradient(135deg, #7550D0 0%, #8A62DC 100%); color: #FFFFFF; }
         [data-theme="sage"] .theme-btn-secondary { background: linear-gradient(135deg, #EDC25A 0%, #E0A730 100%); color: #1F2D3F; }
-        [data-theme="sorbet"] .theme-btn-secondary { background: linear-gradient(135deg, #BDEBE5 0%, #7FD8D0 100%); color: #1F2A2C; }
+        [data-theme="sorbet"] .theme-btn-secondary { background: linear-gradient(135deg, #DCE7EA 0%, #9DB8A5 100%); color: #2A2326; }
 
         .theme-journal-shortcut {
             background: var(--primary-btn-bg); color: var(--primary-btn-text);
@@ -207,11 +234,11 @@
             backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
         }
         [data-theme="sage"] .theme-journal-shortcut { background: linear-gradient(135deg, #F2CF77 0%, #E0A730 100%); color: #1F2D3F; }
-        [data-theme="sorbet"] .theme-journal-shortcut { background: linear-gradient(135deg, #FFD9E2 0%, #FFB79A 100%); color: #1F2A2C; }
+        [data-theme="sorbet"] .theme-journal-shortcut { background: linear-gradient(135deg, #FBD3D0 0%, #E6D6D6 100%); color: #2A2326; }
 
         .theme-pill-active { background: var(--primary-btn-bg); color: var(--primary-btn-text); font-weight: 600; }
         [data-theme="clay-glow"] .theme-pill-active { background: #CC4A40; color: #FFFFFF; font-weight: 600; }
-        [data-theme="sorbet"] .theme-pill-active { background: linear-gradient(135deg, #FFB48A 0%, #FF8A65 100%); color: #1F2A2C; font-weight: 600; }
+        [data-theme="sorbet"] .theme-pill-active { background: linear-gradient(135deg, #CF9199 0%, #B7747D 100%); color: #FFF6F4; font-weight: 600; }
 
         .theme-checkbox-done { background: var(--primary-btn-bg); color: var(--primary-btn-text); border-color: transparent; }
         [data-theme="sage"] .theme-checkbox-done.sorbet-c0 { background: #2E4A6B; color: #FFFFFF; }
@@ -220,9 +247,9 @@
         [data-theme="clay-glow"] .theme-checkbox-done.sorbet-c0 { background: #CC4A40; color: #FFFFFF; }
         [data-theme="clay-glow"] .theme-checkbox-done.sorbet-c1 { background: #7550D0; color: #FFFFFF; }
         [data-theme="clay-glow"] .theme-checkbox-done.sorbet-c2 { background: #D45F52; color: #FFFFFF; }
-        [data-theme="sorbet"] .theme-checkbox-done.sorbet-c0 { background: #FFB48A; color: #1F2A2C; }
-        [data-theme="sorbet"] .theme-checkbox-done.sorbet-c1 { background: #6FD0C6; color: #1F2A2C; }
-        [data-theme="sorbet"] .theme-checkbox-done.sorbet-c2 { background: #F58C7A; color: #1F2A2C; }
+        [data-theme="sorbet"] .theme-checkbox-done.sorbet-c0 { background: #F4A9A8; color: #2A2326; }
+        [data-theme="sorbet"] .theme-checkbox-done.sorbet-c1 { background: #9DB8A5; color: #2A2326; }
+        [data-theme="sorbet"] .theme-checkbox-done.sorbet-c2 { background: #D8CCCB; color: #2A2326; }
 
         .theme-accent-bar { background-color: var(--accent); transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.35s ease; }
         [data-theme="clay-glow"] .theme-accent-bar.sorbet-bar-0 { background: linear-gradient(90deg, #D8574B 0%, #F28B78 100%); }
@@ -231,9 +258,9 @@
         [data-theme="sage"] .theme-accent-bar.sorbet-bar-0 { background: linear-gradient(90deg, #2E4A6B 0%, #5F8DB4 100%); }
         [data-theme="sage"] .theme-accent-bar.sorbet-bar-1 { background: linear-gradient(90deg, #EDC25A 0%, #E0A730 100%); }
         [data-theme="sage"] .theme-accent-bar.sorbet-bar-2 { background: linear-gradient(90deg, #5F8DB4 0%, #8DB4D6 100%); }
-        [data-theme="sorbet"] .theme-accent-bar.sorbet-bar-0 { background: linear-gradient(90deg, #FFB48A 0%, #FF8A65 100%); }
-        [data-theme="sorbet"] .theme-accent-bar.sorbet-bar-1 { background: linear-gradient(90deg, #A6E3DC 0%, #6FD0C6 100%); }
-        [data-theme="sorbet"] .theme-accent-bar.sorbet-bar-2 { background: linear-gradient(90deg, #FF8A65 0%, #FFB79A 100%); }
+        [data-theme="sorbet"] .theme-accent-bar.sorbet-bar-0 { background: linear-gradient(90deg, #DDA4AA 0%, #B7747D 100%); }
+        [data-theme="sorbet"] .theme-accent-bar.sorbet-bar-1 { background: linear-gradient(90deg, #C7D8CB 0%, #9DB8A5 100%); }
+        [data-theme="sorbet"] .theme-accent-bar.sorbet-bar-2 { background: linear-gradient(90deg, #F9E3A8 0%, #F2C94C 100%); }
 
         [data-theme="clay-glow"] .sorbet-tag-0 { background-color: rgba(200, 109, 99, 0.14) !important; color: #9E4B42 !important; border-color: rgba(200, 109, 99, 0.22) !important; }
         [data-theme="clay-glow"] .sorbet-tag-1 { background-color: rgba(184, 156, 224, 0.22) !important; color: #5C4782 !important; border-color: rgba(184, 156, 224, 0.3) !important; }
@@ -241,16 +268,16 @@
         [data-theme="sage"] .sorbet-tag-0 { background-color: rgba(46, 74, 107, 0.14) !important; color: #1F3350 !important; border-color: rgba(46, 74, 107, 0.2) !important; }
         [data-theme="sage"] .sorbet-tag-1 { background-color: rgba(224, 167, 48, 0.32) !important; color: #5A3C06 !important; border-color: rgba(224, 167, 48, 0.45) !important; }
         [data-theme="sage"] .sorbet-tag-2 { background-color: rgba(141, 180, 214, 0.35) !important; color: #1F3350 !important; border-color: rgba(141, 180, 214, 0.45) !important; }
-        [data-theme="sorbet"] .sorbet-tag-0 { background-color: rgba(255, 180, 138, 0.55) !important; color: #1F2A2C !important; border-color: transparent !important; }
-        [data-theme="sorbet"] .sorbet-tag-1 { background-color: rgba(111, 208, 198, 0.45) !important; color: #1F2A2C !important; border-color: transparent !important; }
-        [data-theme="sorbet"] .sorbet-tag-2 { background-color: rgba(245, 140, 122, 0.38) !important; color: #1F2A2C !important; border-color: transparent !important; }
+        [data-theme="sorbet"] .sorbet-tag-0 { background-color: rgba(244, 169, 168, 0.45) !important; color: #2B2A2C !important; border-color: transparent !important; }
+        [data-theme="sorbet"] .sorbet-tag-1 { background-color: rgba(157, 184, 165, 0.6) !important; color: #2B2A2C !important; border-color: transparent !important; }
+        [data-theme="sorbet"] .sorbet-tag-2 { background-color: rgba(216, 204, 203, 0.5) !important; color: #2B2A2C !important; border-color: transparent !important; }
 
         .theme-insight-card { background-color: var(--primary-soft); }
         [data-theme="clay-glow"] .theme-insight-card {
             background: linear-gradient(135deg, rgba(255, 255, 255, 0.78) 0%, rgba(245, 236, 248, 0.85) 100%);
             backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
         }
-        [data-theme="sorbet"] .theme-insight-card { background: linear-gradient(135deg, rgba(255, 180, 138, 0.26) 0%, rgba(111, 208, 198, 0.26) 100%); }
+        [data-theme="sorbet"] .theme-insight-card { background: linear-gradient(135deg, rgba(249, 207, 198, 0.5) 0%, rgba(243, 230, 211, 0.5) 100%); }
 
         .journal-lines { line-height: 28px; background-image: repeating-linear-gradient(to bottom, transparent 0, transparent 27px, rgba(120,110,100,0.14) 27px, rgba(120,110,100,0.14) 28px); background-attachment: local; min-height: 232px; }
         .journal-text { line-height: 1.9; white-space: pre-wrap; word-break: break-word; }
@@ -389,10 +416,14 @@
                         class="theme-switch-btn w-5 h-5 rounded-full border border-black/15 transition-transform hover:scale-110" style="background: linear-gradient(135deg, #2E4A6B 0%, #E0A730 100%);"></button>
                     <button type="button" onclick="setAppTheme('clay-glow')" data-theme-btn="clay-glow" title="זוהר וחימר" aria-label="זוהר וחימר"
                         class="theme-switch-btn w-5 h-5 rounded-full border border-black/15 transition-transform hover:scale-110" style="background: linear-gradient(135deg, #C86D63 0%, #E59A8B 50%, #B89CE0 100%);"></button>
-                    <button type="button" onclick="setAppTheme('sorbet')" data-theme-btn="sorbet" title="אפרסק ומנגו" aria-label="אפרסק ומנגו"
-                        class="theme-switch-btn w-5 h-5 rounded-full border border-black/15 transition-transform hover:scale-110" style="background: linear-gradient(135deg, #FFB48A 0%, #FF8A65 50%, #6FD0C6 100%);"></button>
+                    <button type="button" onclick="setAppTheme('sorbet')" data-theme-btn="sorbet" title="אחו ורוד" aria-label="אחו ורוד"
+                        class="theme-switch-btn w-5 h-5 rounded-full border border-black/15 transition-transform hover:scale-110" style="background: linear-gradient(135deg, #EBD5BA 0%, #C57C84 50%, #9DB8A5 100%);"></button>
                 </div>
 
+                <button type="button" onclick="ssLogout()" title="יציאה מהחשבון" aria-label="יציאה מהחשבון"
+                    class="w-8 h-8 rounded-full theme-card border flex items-center justify-center theme-text-muted hover:theme-text-main transition shrink-0">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>
+                </button>
                 <button type="button" onclick="openResetModal()" title="איפוס נתוני הדגמה"
                     class="w-8 h-8 rounded-full theme-card border flex items-center justify-center theme-text-muted hover:theme-text-main transition shrink-0">
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -563,7 +594,7 @@
         const THEMES = {
             'sage':      { name: 'כחול אבק ושמנת' },
             'clay-glow': { name: 'זוהר וחימר' },
-            'sorbet':    { name: 'אפרסק ומנגו' }
+            'sorbet':    { name: 'אחו ורוד' }
         };
 
         // מצבי הרוח (הגוונים נשמרים; הצבעים עצמם נמצאים בפלטות שלמטה)
@@ -595,16 +626,16 @@
                 stress: ['#FBB3A3', '#EE8470', '#D5503A']
             },
             'sorbet': {
-                joy: ['#FFE3CC', '#FFB48A', '#E08550'],
+                joy: ['#FFEFB5', '#FFD04D', '#D9A114'],
                 calm: ['#C5EDE2', '#7ED6BE', '#47AC90'],
-                active: ['#DDD0F8', '#B496F0', '#7D51D4'],
+                active: ['#F0CDEB', '#D88FD0', '#A94FA0'],
                 sad: ['#BDDFF6', '#6DB8EC', '#308AC8'],
                 tired: ['#E7E4ED', '#C9C3D6', '#978DAB'],
                 stress: ['#FFCAC1', '#FF8A76', '#E8482C']
             }
         };
 
-        const THEME_BLOBS = { 'sage': '#F0D9A8', 'clay-glow': '#CDB8F4', 'sorbet': '#FFC9A8' };
+        const THEME_BLOBS = { 'sage': '#F0D9A8', 'clay-glow': '#CDB8F4', 'sorbet': '#DCE6DD' };
 
         function getMoodStyle(moodObj) {
             const theme = (typeof appState !== 'undefined' && appState.theme) ? appState.theme : 'sage';
@@ -633,7 +664,20 @@
             return `<svg width="${size}" height="${size}" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="opacity:.82">${F[id] || F.calm}</svg>`;
         }
 
-        const STORAGE_KEY = 'soulspace_mvp_state_v4';
+        /* ---------- כניסת משתמשות (הדגמה: הנתונים נשמרים בדפדפן הזה בלבד) ---------- */
+        const SS_MEM = {};   // גיבוי בזיכרון אם הדפדפן חוסם אחסון
+        function ssGet(k) {
+            try { const v = localStorage.getItem(k); if (v !== null) return v; } catch (_) {}
+            return SS_MEM[k] !== undefined ? SS_MEM[k] : null;
+        }
+        function ssSet(k, v) {
+            SS_MEM[k] = v;
+            try { localStorage.setItem(k, v); return true; } catch (_) { return false; }
+        }
+        function ssDel(k) { delete SS_MEM[k]; try { localStorage.removeItem(k); } catch (_) {} }
+        let SS_USER = ssGet('ss_current_user') || '';
+        let SS_SUFFIX = SS_USER ? '_u_' + encodeURIComponent(SS_USER.toLowerCase()) : '';
+        let STORAGE_KEY = 'soulspace_mvp_state_v4' + SS_SUFFIX;
         function todayStr(d) { d = d || new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
         const HE_MONTHS = ['ינואר', 'פברואר', 'מרץ', 'אפריל', 'מאי', 'יוני', 'יולי', 'אוגוסט', 'ספטמבר', 'אוקטובר', 'נובמבר', 'דצמבר'];
         function greetingNow() { const h = new Date().getHours(); return h < 5 ? 'לילה טוב' : h < 12 ? 'בוקר טוב' : h < 17 ? 'צהריים טובים' : h < 21 ? 'ערב טוב' : 'לילה טוב'; }
@@ -720,7 +764,7 @@
 
         function loadState() {
             try {
-                const raw = localStorage.getItem(STORAGE_KEY);
+                const raw = ssGet(STORAGE_KEY);
                 if (!raw) return JSON.parse(JSON.stringify(DEFAULT_STATE));
                 const parsed = JSON.parse(raw);
                 if (parsed.userName === 'נועה') parsed.userName = 'ליאורה';
@@ -731,13 +775,13 @@
         }
 
         function saveState() {
-            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appState)); } catch (_) {}
+            ssSet(STORAGE_KEY, JSON.stringify(appState));
         }
 
         let appState = loadState();
 
         // מילוי חד־פעמי של ימים חסרים בחודש הנוכחי (עד אתמול) בצ׳ק-אין לדוגמה
-        (function fillMissingDays() {
+        function fillMissingDays() {
             try {
                 const now = new Date();
                 const flag = 'filled-' + now.getFullYear() + '-' + (now.getMonth() + 1);
@@ -761,7 +805,8 @@
                 appState[flag] = true;
                 saveState();
             } catch (_) {}
-        })();
+        }
+        fillMissingDays();
 
         // כל בוקר: המשימות נשארות אבל מתאפסות, והיום הקודם נשמר בהיסטוריה
         function rolloverDay() {
@@ -860,7 +905,7 @@
             ov.querySelector('#ask-yes').onclick = () => { ov.remove(); onYes(); };
         }
 
-        function showToast(msg) {
+        function showToast(msg, ms) {
             const toast = document.getElementById('toast');
             const toastMsg = document.getElementById('toast-msg');
             if (!toast || !toastMsg) return;
@@ -871,7 +916,7 @@
             toastTimeout = setTimeout(() => {
                 toast.classList.remove('opacity-100');
                 toast.classList.add('opacity-0');
-            }, 2200);
+            }, ms || 2200);
         }
 
         function switchTab(tabId) {
@@ -1569,7 +1614,7 @@
         const BD_CRAFT = {
             'sage':      { texture: 'cotton', washi: ['#8DB4D6', '#E0A730', '#2E4A6B', '#F2CF77', '#BCD3E6'], paper: ['#FFFDF6', '#F6EBCF', '#DCE8F3'], ink: '#1F2D3F' },
             'clay-glow': { texture: 'kraft',  washi: ['#C86D63', '#B89CE0', '#E59A8B', '#F2C6A8', '#7B5CC0'], paper: ['#FFF8F3', '#F8E1D8', '#E9DDF6'], ink: '#3A2528' },
-            'sorbet':    { texture: 'cotton', washi: ['#FFB48A', '#6FD0C6', '#F58C7A', '#FFD9E2', '#FF9F6B'], paper: ['#FFF8F2', '#FFE6D6', '#E4F6F3'], ink: '#1F2A2C' }
+            'sorbet':    { texture: 'cotton', washi: ['#F4A9A8', '#9DB8A5', '#EBD5BA', '#FFE08A', '#A5BBA9'], paper: ['#FDF9F7', '#F6ECEA', '#ECF0EA'], ink: '#2B2A2C' }
         };
         const BD_STICKERS = ['🌿', '☀️', '🌙', '⭐', '🦋', '🌸', '🕊️', '✨', '🌊', '🏔️', '☕', '📖', '💛', '🌈', '🕯️', '🍃'];
         const BD_AREAS = [
@@ -1627,7 +1672,7 @@
             if (bdDbP) return bdDbP;
             bdDbP = new Promise((res, rej) => {
                 try {
-                    const r = indexedDB.open('soulspace_imgs', 1);
+                    const r = indexedDB.open('soulspace_imgs' + SS_SUFFIX, 1);
                     r.onupgradeneeded = () => r.result.createObjectStore('imgs');
                     r.onsuccess = () => res(r.result);
                     r.onerror = () => rej(r.error);
@@ -1730,7 +1775,11 @@
         function bdAddFromUrl(toBoard) {
             const inp = document.getElementById(toBoard ? 'bd-url-board' : 'bd-url');
             const url = inp ? inp.value.trim() : '';
-            if (!/^https?:\/\//i.test(url)) { showToast('הדביקי קישור ישיר לתמונה שמתחיל ב-https'); return; }
+            if (!/^https?:\/\//i.test(url)) { showToast('הדביקי קישור שמתחיל ב-https, או השתמשי בכפתור "הדבקת תמונה"'); return; }
+            if (/pinterest\.[a-z.]+\/pin\//i.test(url) || /pin\.it\//i.test(url)) {
+                showToast('זה קישור לדף של פין ולא לתמונה. העתיקי את התמונה עצמה ולחצי "הדבקת תמונה", או שמרי אותה והעלי כקובץ', 6000);
+                return;
+            }
             const img = new Image();
             img.crossOrigin = 'anonymous';
             img.onload = async () => {
@@ -1740,11 +1789,36 @@
                     if (toBoard) bdAddImgToBoard(nid);
                     showToast(toBoard ? 'התמונה הודבקה ללוח!' : 'התמונה נוספה');
                     renderCurrentTab();
-                } catch (e) { showToast('האתר חוסם שימוש בתמונה. שמרי אותה והעלי כקובץ'); }
+                } catch (e) { showToast('האתר חוסם שימוש בתמונה. העתיקי את התמונה ולחצי "הדבקת תמונה", או שמרי אותה והעלי כקובץ', 6000); }
             };
-            img.onerror = () => showToast('לא הצלחתי לטעון. נסי לשמור את התמונה ולהעלות כקובץ');
+            img.onerror = () => showToast('לא הצלחתי לטעון את התמונה מהקישור. העתיקי את התמונה ולחצי "הדבקת תמונה", או שמרי אותה והעלי כקובץ', 6000);
             img.src = url;
         }
+        async function bdPasteFromClipboard(toBoard) {
+            try {
+                if (!navigator.clipboard || !navigator.clipboard.read) throw new Error('unsupported');
+                const items = await navigator.clipboard.read();
+                const files = [];
+                for (const it of items) {
+                    const type = it.types.find(t => /^image\//.test(t));
+                    if (type) { const blob = await it.getType(type); files.push(new File([blob], 'pasted.png', { type })); }
+                }
+                if (!files.length) { showToast('אין תמונה בלוח. קודם מעתיקים תמונה ("העתקת תמונה"), ואז לוחצים כאן', 5000); return; }
+                bdHandleFiles(files, toBoard);
+            } catch (e) {
+                showToast('הדפדפן לא מאפשר הדבקה בלחיצה. במחשב אפשר ללחוץ Ctrl+V, ובטלפון לשמור את התמונה ולהעלות כקובץ', 6000);
+            }
+        }
+        document.addEventListener('paste', function (e) {
+            const t = e.target;
+            if (t && (t.tagName === 'TEXTAREA' || (t.tagName === 'INPUT' && t.type !== 'file' && t.id !== 'bd-url' && t.id !== 'bd-url-board'))) return;
+            const toBoard = !!document.getElementById('bd-url-board');
+            if (!toBoard && !document.getElementById('bd-url')) return;
+            const files = Array.from((e.clipboardData && e.clipboardData.items) || []).filter(i => /^image\//.test(i.type)).map(i => i.getAsFile()).filter(Boolean);
+            if (!files.length) return;
+            e.preventDefault();
+            bdHandleFiles(files, toBoard);
+        });
         function bdSampleScene(i) {
             const P = [
                 ['#FFD9A8', '#F29E7A', '#6C8EBF', '#445B8C', '#2E3E66'], ['#BFE3F2', '#E9F5E1', '#8DBF9E', '#5E9A82', '#3E6E62'],
@@ -2030,6 +2104,7 @@
                     <input type="file" accept="image/*" multiple class="hidden" onchange="bdHandleFiles(this.files,true);this.value=''"></label>
                 <div class="flex gap-2"><input id="bd-url-board" type="url" dir="ltr" placeholder="או הדביקי קישור לתמונה (URL)..." class="flex-1 min-w-0 theme-surface border rounded-xl px-3 py-2 text-xs theme-text-main focus:outline-none">
                     <button type="button" onclick="bdAddFromUrl(true)" class="theme-btn-secondary text-xs font-semibold px-3.5 py-2 rounded-xl shrink-0">הוספה</button></div>
+                <button type="button" onclick="bdPasteFromClipboard(true)" class="w-full theme-btn-secondary text-xs font-semibold px-3.5 py-2 rounded-xl">📋 הדבקת תמונה שהעתקת</button>
                 <button type="button" onclick="bdSetSec('images')" class="text-[11px] font-semibold theme-text-primary">🔎 חיפוש השראה בפינטרסט ←</button>
             </section>`;
             if (!it) html += `<section class="theme-card rounded-[20px] p-3.5 border text-center"><p class="text-xs font-bold theme-text-main mb-0.5">לחצי על תמונה או פתק שעל הלוח</p><p class="text-[11px] theme-text-muted">כדי לשנות סגנון גזירה, לסובב, להגדיל או להעביר קדימה ואחורה</p></section>`;
@@ -2232,6 +2307,8 @@
                         </label>
                         <div class="flex gap-2"><input id="bd-url" type="url" dir="ltr" placeholder="קישור ישיר לתמונה https://..." class="flex-1 min-w-0 theme-surface border rounded-xl px-3 py-2 text-xs theme-text-main focus:outline-none">
                             <button type="button" onclick="bdAddFromUrl()" class="theme-btn-secondary text-xs font-semibold px-3 py-2 rounded-xl">הוספה</button></div>
+                        <button type="button" onclick="bdPasteFromClipboard()" class="w-full theme-btn-secondary text-xs font-semibold px-3 py-2 rounded-xl">📋 הדבקת תמונה שהעתקת</button>
+                        <p class="text-[11px] theme-text-muted">מ-Pinterest: לחצי על התמונה ← "העתקת תמונה" ← חזרי לכאן ולחצי על הכפתור (במחשב אפשר גם Ctrl+V). אם זה לא עובד, שמרי את התמונה והעלי כקובץ.</p>
                         <button type="button" onclick="bdLoadSamples()" class="text-[11px] font-semibold theme-text-primary">✨ טעינת תמונות השראה לדוגמה</button>
                         <div class="grid grid-cols-2 gap-3">
                             ${b.images.map(m => `
@@ -3058,11 +3135,116 @@
             renderCurrentTab();
         }
 
-        window.addEventListener('DOMContentLoaded', () => {
+        /* ---------- מסך כניסה והרשמה (הדגמה) ----------
+           חשבונות נשמרים ב-localStorage של הדפדפן הזה בלבד (הסיסמה נשמרת כגיבוב, לא כטקסט).
+           זו הדגמה של חוויית משתמש. כשיחובר שרת אמיתי, כאן תחליף ההתחברות לשרת. */
+        async function ssHash(pw, user) {
+            const str = 'soulspace|' + user.toLowerCase() + '|' + pw;
+            try {
+                if (window.crypto && crypto.subtle) {
+                    const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+                    return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+                }
+            } catch (_) {}
+            let h = 5381; for (let i = 0; i < str.length; i++) h = ((h << 5) + h + str.charCodeAt(i)) | 0;
+            return 'x' + h;
+        }
+        function ssUsers() { try { return JSON.parse(ssGet('ss_users') || '{}'); } catch (_) { return {}; } }
+        let ssMode = 'login';
+        /* משתמשת הדגמה קבועה: קיימת תמיד, בלי צורך ליצור חשבון בכל פעם */
+        const SS_DEMO = { user: 'demo', pw: '1234' };
+        function ssDemo() { ssEnter(SS_DEMO.user, false); }
+        function showLogin() {
+            const old = document.getElementById('login-overlay'); if (old) old.remove();
+            const logo = document.querySelector('header svg[role="img"]');
+            const logoHtml = logo ? logo.outerHTML.replace('width="40" height="40"', 'width="84" height="84"') : '';
+            const reg = ssMode === 'register';
+            const eye = '<button type="button" class="lg-eye" tabindex="-1" aria-label="הצגת סיסמה" onclick="ssToggleEye(this)"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button>';
+            const el = document.createElement('div');
+            el.className = 'ob-overlay'; el.id = 'login-overlay'; el.setAttribute('dir', 'rtl'); el.style.zIndex = 120;
+            el.innerHTML = `<div class="lg-card">
+                <div class="lg-logo">${logoHtml}</div>
+                <h1 class="lg-title bidi-isolate font-display">${reg ? 'יצירת חשבון' : 'טוב לראות אותך'}</h1>
+                <p class="lg-sub">${reg ? 'בחרי שם משתמש וסיסמה, וההתקדמות שלך תישמר ותחכה לך.' : 'היכנסי כדי להמשיך מאיפה שעצרת.'}</p>
+                <div class="lg-tabs" role="tablist">
+                    <button type="button" class="lg-tab ${reg ? '' : 'on'}" onclick="ssMode='login';showLogin()">כניסה</button>
+                    <button type="button" class="lg-tab ${reg ? 'on' : ''}" onclick="ssMode='register';showLogin()">הרשמה</button>
+                </div>
+                <div class="lg-field"><label for="lg-user">שם משתמש</label>
+                    <input id="lg-user" class="lg-input ltr" type="text" maxlength="24" placeholder="למשל dana" autocomplete="username" autocapitalize="none" spellcheck="false"></div>
+                <div class="lg-field"><label for="lg-pass">סיסמה</label>
+                    <div class="lg-wrap"><input id="lg-pass" class="lg-input has-eye" type="password" maxlength="64" placeholder="לפחות 4 תווים" autocomplete="${reg ? 'new-password' : 'current-password'}" onkeydown="if(event.key==='Enter')ssSubmit()">${eye}</div></div>
+                ${reg ? `<div class="lg-field"><label for="lg-pass2">אימות סיסמה</label>
+                    <div class="lg-wrap"><input id="lg-pass2" class="lg-input has-eye" type="password" maxlength="64" placeholder="עוד פעם אותה סיסמה" autocomplete="new-password" onkeydown="if(event.key==='Enter')ssSubmit()">${eye}</div></div>` : ''}
+                <div id="lg-err" class="lg-err" role="alert"></div>
+                <button type="button" class="lg-btn" onclick="ssSubmit()">${reg ? 'יצירת חשבון' : 'כניסה'}</button>
+                ${reg ? '' : `<button type="button" class="lg-btn" style="margin-top:10px;background:transparent;color:var(--primary);border:1.5px solid var(--primary);box-shadow:none" onclick="ssDemo()">כניסה מהירה למשתמשת הדגמה</button>
+                <p class="lg-foot" style="margin-top:10px">משתמשת קיימת: <b dir="ltr">demo</b> / <b dir="ltr">1234</b> (אפשר גם ללחוץ על הכפתור).</p>`}
+                <p class="lg-foot">גרסת הדגמה: החשבון וההתקדמות נשמרים בדפדפן הזה בלבד ולא נשלחים לשום שרת.</p>
+            </div>`;
+            document.body.appendChild(el);
+            setTimeout(() => { const u = document.getElementById('lg-user'); if (u) u.focus(); }, 50);
+        }
+        function ssToggleEye(btn) {
+            const inp = btn.parentElement.querySelector('input');
+            inp.type = inp.type === 'password' ? 'text' : 'password';
+        }
+        async function ssSubmit() {
+            const err = document.getElementById('lg-err');
+            const u = (document.getElementById('lg-user').value || '').trim();
+            const pw = document.getElementById('lg-pass').value || '';
+            const fail = m => { err.textContent = m; err.classList.add('show'); };
+            if (u.length < 2) return fail('שם משתמש צריך להיות לפחות 2 תווים');
+            if (pw.length < 4) return fail('הסיסמה צריכה להיות לפחות 4 תווים');
+            const users = ssUsers(); const key = u.toLowerCase();
+            if (ssMode !== 'register' && key === SS_DEMO.user && pw === SS_DEMO.pw) { ssEnter(SS_DEMO.user, false); return; }
+            const h = await ssHash(pw, u);
+            let isNew = false;
+            if (ssMode === 'register') {
+                if ((document.getElementById('lg-pass2').value || '') !== pw) return fail('הסיסמאות לא זהות');
+                if (users[key]) return fail('שם המשתמש הזה כבר תפוס');
+                users[key] = { name: u, h };
+                ssSet('ss_users', JSON.stringify(users));
+                isNew = true;
+            } else {
+                if (!users[key] || users[key].h !== h) return fail('שם משתמש או סיסמה לא נכונים');
+            }
+            ssEnter(users[key].name, isNew);
+        }
+        /* כניסה בלי רענון דף: מחליפים את המשתמש ומאתחלים את האפליקציה */
+        function ssEnter(name, isNew) {
+            SS_USER = name;
+            ssSet('ss_current_user', name);
+            SS_SUFFIX = '_u_' + encodeURIComponent(name.toLowerCase());
+            STORAGE_KEY = 'soulspace_mvp_state_v4' + SS_SUFFIX;
+            appState = loadState();
+            fillMissingDays();
+            bdDbP = null; bdIdbWarned = false;
+            Object.keys(BD_IMG_CACHE).forEach(k => delete BD_IMG_CACHE[k]);
+            if (isNew && !appState.onboarded) { appState.userName = name; saveState(); }
+            const lo = document.getElementById('login-overlay'); if (lo) lo.remove();
+            const ob = document.getElementById('ob-overlay'); if (ob) ob.remove();
+            startApp();
+        }
+        function ssLogout() {
+            ssDel('ss_current_user');
+            SS_USER = '';
+            try { relockJournal(); } catch (_) {}
+            const ob = document.getElementById('ob-overlay'); if (ob) ob.remove();
+            ssMode = 'login';
+            showLogin();
+        }
+        function startApp() {
             rolloverDay();
             applyTheme();
             switchTab('home');
             maybeShowOnboarding();
+            const nm = document.getElementById('ob-name'); if (nm && !nm.value) nm.value = SS_USER;
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            if (!SS_USER) { applyTheme(); showLogin(); return; }
+            startApp();
         });
     </script>
 </body>

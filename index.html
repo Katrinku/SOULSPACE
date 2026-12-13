@@ -3162,6 +3162,9 @@
             'yarin':  { name: 'ירין',  pw: 'soul11' }
         };
         const SS_ADMIN_ALIAS = { 'קטרין': 'katrin', 'ירין': 'yarin' };
+        /* משתמשת קבועה רגילה (בלי דשבורד): כניסה עם הסיסמה פותחת את האפליקציה כרגיל.
+           כדי לשנות סיסמה: לשנות את הערך ב-pw. הסיסמה כתובה בקוד, ולכן זו הגנה סמלית בלבד. */
+        const SS_FIXED = { 'lior': { name: 'ליאורה', pw: '1234' } };
         function ssIsAdmin() { return !!(SS_USER && SS_ADMINS[SS_USER.toLowerCase()] && ssGet('ss_admin') === '1'); }
         const SS_DASH_HTML = `<!DOCTYPE html>
 <html lang="he" dir="rtl">
@@ -3386,7 +3389,8 @@ show();
             const users = ssUsers(); const key = u.toLowerCase();
             const akey = SS_ADMINS[key] ? key : SS_ADMIN_ALIAS[u];
             if (ssMode !== 'register' && akey && SS_ADMINS[akey].pw === pw) { ssSet('ss_admin', '1'); ssEnter(akey, false); showDashboard(); return; }
-            if (ssMode === 'register' && (SS_ADMINS[key] || SS_ADMIN_ALIAS[u])) return fail('שם המשתמש הזה שמור');
+            if (ssMode !== 'register' && SS_FIXED[key] && SS_FIXED[key].pw === pw) { ssDel('ss_admin'); ssEnter(key, false); return; }
+            if (ssMode === 'register' && (SS_ADMINS[key] || SS_ADMIN_ALIAS[u] || SS_FIXED[key])) return fail('שם המשתמש הזה שמור');
             const h = await ssHash(pw, u);
             let isNew = false;
             if (ssMode === 'register') {
@@ -3409,7 +3413,7 @@ show();
             STORAGE_KEY = 'soulspace_mvp_state_v4' + SS_SUFFIX;
             appState = loadState();
             fillMissingDays();
-            const adm = SS_ADMINS[name.toLowerCase()];
+            const adm = SS_ADMINS[name.toLowerCase()] || SS_FIXED[name.toLowerCase()];
             if (adm && !appState.onboarded) { appState.userName = adm.name; appState.onboarded = true; saveState(); }
             bdDbP = null; bdIdbWarned = false;
             Object.keys(BD_IMG_CACHE).forEach(k => delete BD_IMG_CACHE[k]);

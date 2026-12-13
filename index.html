@@ -420,6 +420,10 @@
                         class="theme-switch-btn w-5 h-5 rounded-full border border-black/15 transition-transform hover:scale-110" style="background: linear-gradient(135deg, #EBD5BA 0%, #C57C84 50%, #9DB8A5 100%);"></button>
                 </div>
 
+                <button type="button" id="admin-dash-btn" onclick="showDashboard()" title="דשבורד מנהלות" aria-label="דשבורד מנהלות" style="display:none"
+                    class="w-8 h-8 rounded-full theme-card border flex items-center justify-center theme-text-muted hover:theme-text-main transition shrink-0">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg>
+                </button>
                 <button type="button" onclick="ssLogout()" title="יציאה מהחשבון" aria-label="יציאה מהחשבון"
                     class="w-8 h-8 rounded-full theme-card border flex items-center justify-center theme-text-muted hover:theme-text-main transition shrink-0">
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>
@@ -3151,9 +3155,194 @@
         }
         function ssUsers() { try { return JSON.parse(ssGet('ss_users') || '{}'); } catch (_) { return {}; } }
         let ssMode = 'login';
-        /* משתמשת הדגמה קבועה: קיימת תמיד, בלי צורך ליצור חשבון בכל פעם */
-        const SS_DEMO = { user: 'demo', pw: '1234' };
-        function ssDemo() { ssEnter(SS_DEMO.user, false); }
+        /* משתמשות מנהלות (הדגמה): כניסה עם הסיסמה הקבועה פותחת את הדשבורד.
+           כדי לשנות סיסמה: לשנות את הערך ב-pw. אזהרה: הסיסמאות כתובות בקוד, ולכן זו הגנה סמלית בלבד. */
+        const SS_ADMINS = {
+            'katrin': { name: 'קטרין', pw: 'soul11' },
+            'yarin':  { name: 'ירין',  pw: 'soul11' }
+        };
+        const SS_ADMIN_ALIAS = { 'קטרין': 'katrin', 'ירין': 'yarin' };
+        function ssIsAdmin() { return !!(SS_USER && SS_ADMINS[SS_USER.toLowerCase()] && ssGet('ss_admin') === '1'); }
+        const SS_DASH_HTML = `<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>SOULSPACE | דשבורד ניהול</title>
+<style>
+  :root { --bg:#F6F1E8; --card:#FFFFFF; --ink:#23324A; --muted:#6B7686; --line:#E4DED3; --blue:#2B5A8A; --gold:#E0A730; --rose:#C86D63; --mint:#5E9A82; --lav:#8C6BA8; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family: "Segoe UI", Arial, "Noto Sans Hebrew", sans-serif; line-height:1.5; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 18px 16px 60px; }
+  .demo-banner { background:#FFF3CD; border:1px solid #F0D98A; color:#6B5300; padding:10px 14px; border-radius:12px; font-size:13px; margin-bottom:16px; }
+  header { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:16px; }
+  h1 { font-size:22px; margin:0; }
+  .sub { color:var(--muted); font-size:13px; }
+  .btn { border:1px solid var(--line); background:var(--card); color:var(--ink); border-radius:999px; padding:7px 14px; font-size:13px; cursor:pointer; }
+  .btn.primary { background:var(--blue); color:#fff; border-color:var(--blue); }
+  .seg { display:inline-flex; border:1px solid var(--line); border-radius:999px; overflow:hidden; background:var(--card); }
+  .seg button { border:0; background:transparent; padding:7px 14px; font-size:13px; cursor:pointer; color:var(--muted); }
+  .seg button.on { background:var(--blue); color:#fff; }
+  .grid { display:grid; gap:14px; }
+  .kpis { grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); margin-bottom:14px; }
+  .two { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); margin-bottom:14px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:18px; padding:16px; }
+  .kpi .v { font-size:30px; font-weight:700; margin-top:4px; }
+  .kpi .l { color:var(--muted); font-size:13px; }
+  .kpi .d { font-size:12px; margin-top:2px; color:var(--mint); }
+  .card h2 { font-size:15px; margin:0 0 4px; }
+  .card .note { color:var(--muted); font-size:12px; margin-bottom:10px; }
+  svg { width:100%; height:auto; display:block; }
+  .bar-row { display:flex; align-items:center; gap:10px; margin:9px 0; font-size:13px; }
+  .bar-row .name { width:96px; flex-shrink:0; }
+  .bar-row .track { flex:1; background:#F0EBE1; border-radius:999px; height:12px; overflow:hidden; }
+  .bar-row .fill { height:100%; border-radius:999px; }
+  .bar-row .num { width:44px; text-align:left; color:var(--muted); direction:ltr; }
+  .privacy { font-size:12px; color:var(--muted); margin-top:18px; line-height:1.7; }
+  #gate { max-width:360px; margin:12vh auto 0; text-align:center; }
+  #gate input { width:100%; padding:12px; border-radius:14px; border:1px solid var(--line); font-size:15px; text-align:center; margin-bottom:10px; direction:ltr; }
+  #err { color:#B5483F; font-size:13px; min-height:18px; margin-bottom:6px; }
+  .hidden { display:none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+
+  <div id="dash">
+    <div class="demo-banner"><b>נתוני דוגמה.</b> כל המספרים בעמוד הזה הם נתונים מדומים שנוצרו לצורך הדגמה, והם לא מגיעים משימוש אמיתי באפליקציה.</div>
+    <header>
+      <div>
+        <h1>דשבורד SOULSPACE</h1>
+        <div class="sub">תמונת מצב מצטברת ואנונימית של השימוש באפליקציה</div>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+        <div class="seg" id="range">
+          <button data-d="7">7 ימים</button><button data-d="30" class="on">30 ימים</button><button data-d="90">90 ימים</button>
+        </div>
+        <button class="btn" onclick="exportCsv()">ייצוא ל-CSV</button>
+        <button class="btn" onclick="parent.postMessage('ss-app','*')">לאפליקציה</button>
+        <button class="btn" onclick="parent.postMessage('ss-logout','*')">יציאה</button>
+      </div>
+    </header>
+
+    <div class="grid kpis" id="kpis"></div>
+
+    <div class="grid two">
+      <div class="card"><h2>צ'ק-אינים לפי יום</h2><div class="note">כמה צ'ק-אינים בוצעו בכל יום</div><div id="lineChart"></div></div>
+      <div class="card"><h2>מצבי רוח שנבחרו</h2><div class="note">התפלגות מצבי הרוח בצ'ק-אין (באחוזים)</div><div id="moods"></div></div>
+    </div>
+
+    <div class="grid two">
+      <div class="card"><h2>שימוש בתכונות</h2><div class="note">אחוז המשתמשות הפעילות שהשתמשו בכל תכונה</div><div id="features"></div></div>
+      <div class="card"><h2>ערכות צבעים</h2><div class="note">איזו ערכת צבעים משתמשות בוחרות</div><div id="themes"></div></div>
+    </div>
+
+    <div class="grid two">
+      <div class="card"><h2>שעות שימוש</h2><div class="note">באיזו שעה ביום נכנסים לאפליקציה</div><div id="hours"></div></div>
+      <div class="card"><h2>משך שימוש ממוצע</h2><div class="note">היעד שלנו: 1 עד 5 דקות ביום</div><div id="dur"></div></div>
+    </div>
+
+    <div class="privacy">
+      <b>פרטיות:</b> הדשבורד מציג מספרים מצטברים בלבד. הוא לא מציג ולא אוסף את תוכן היומן, כיתובי התמונות או כל טקסט שמשתמשות כתבו.
+    </div>
+  </div>
+</div>
+
+<script>
+function show() { render(30); }
+
+/* ---- נתוני דוגמה (דטרמיניסטיים) ---- */
+function rng(seed) { let s = seed; return () => (s = (s * 1664525 + 1013904223) % 4294967296) / 4294967296; }
+const R = rng(2026);
+const DAYS = 90;
+const daily = [];
+for (let i = 0; i < DAYS; i++) {
+  const t = i / DAYS, base = 38 + 70 * t;               // צמיחה הדרגתית
+  const weekday = (i % 7 === 5) ? 0.75 : 1;             // ירידה קלה בשבתות
+  daily.push(Math.round((base + R() * 22 - 8) * weekday));
+}
+const dateOf = i => { const d = new Date(); d.setDate(d.getDate() - (DAYS - 1 - i)); return d; };
+const MOODS = [['רגועה', .24, '#5E9A82'], ['שמחה', .21, '#E0A730'], ['עייפה', .19, '#8C6BA8'], ['לחוצה', .17, '#C86D63'], ['מוטרדת', .11, '#2B5A8A'], ['אחר', .08, '#9AA3AF']];
+const FEATURES = [['צ\\'ק-אין יומי', .86], ['משימות והדרקון', .63], ['יומן אישי', .48], ['לוח חזון', .31], ['נעילת יומן בקוד', .22]];
+const THEMES = [['כחול אבק ושמנת', .46, '#2B5A8A'], ['זוהר וחימר', .33, '#C86D63'], ['אפרסק ומנגו', .21, '#FF8A65']];
+const HOURS = [0,0,0,0,0,1,2,4,6,5,4,4,5,5,4,5,6,8,11,14,17,15,9,4];
+const DUR = [['פחות מדקה', .14], ['1-2 דקות', .33], ['3-5 דקות', .36], ['6-10 דקות', .13], ['מעל 10 דקות', .04]];
+
+const sum = a => a.reduce((x, y) => x + y, 0);
+const fmt = n => n.toLocaleString('he-IL');
+
+function render(days) {
+  const slice = daily.slice(-days), prev = daily.slice(-2 * days, -days);
+  const total = sum(slice), totalPrev = prev.length ? sum(prev) : null;
+  const registered = 420 + Math.round(days * 3.1);
+  const active = Math.round(registered * 0.38);
+  const kpis = [
+    ['משתמשות רשומות', fmt(registered), '+' + Math.round(days * 0.9) + ' בתקופה'],
+    ['משתמשות פעילות', fmt(active), Math.round(active / registered * 100) + '% מהרשומות'],
+    ['צ\\'ק-אינים בתקופה', fmt(total), totalPrev ? ((total / totalPrev - 1) * 100 >= 0 ? '+' : '') + Math.round((total / totalPrev - 1) * 100) + '% לעומת התקופה הקודמת' : ''],
+    ['ממוצע צ\\'ק-אינים לפעילה בשבוע', (total / active / days * 7).toFixed(1), 'היעד: 4 ומעלה'],
+    ['חזרה אחרי שבוע', '41%', 'נכנסות שוב בתוך 7 ימים'],
+    ['משך שימוש ממוצע', '3.1 דקות', 'בתוך היעד של 1-5 דקות']
+  ];
+  document.getElementById('kpis').innerHTML = kpis.map(k => \`<div class="card kpi"><div class="l">\${k[0]}</div><div class="v">\${k[1]}</div><div class="d">\${k[2]}</div></div>\`).join('');
+
+  // קו
+  const W = 520, H = 220, pl = 34, pr = 8, pt = 10, pb = 26, max = Math.max(...slice) * 1.1;
+  const x = i => pl + (i / (slice.length - 1)) * (W - pl - pr), y = v => pt + (1 - v / max) * (H - pt - pb);
+  let grid = '';
+  for (let g = 0; g <= 4; g++) { const v = max * g / 4, yy = y(v); grid += \`<line x1="\${pl}" x2="\${W - pr}" y1="\${yy}" y2="\${yy}" stroke="#E4DED3"/><text x="\${pl - 6}" y="\${yy + 4}" font-size="10" fill="#6B7686" text-anchor="end">\${Math.round(v)}</text>\`; }
+  const pts = slice.map((v, i) => x(i) + ',' + y(v)).join(' ');
+  const area = \`\${x(0)},\${y(0)} \${pts} \${x(slice.length - 1)},\${y(0)}\`;
+  const idx = [0, Math.floor(slice.length / 2), slice.length - 1];
+  const labels = idx.map(i => { const d = dateOf(DAYS - slice.length + i); return \`<text x="\${x(i)}" y="\${H - 6}" font-size="10" fill="#6B7686" text-anchor="\${i === 0 ? 'start' : i === slice.length - 1 ? 'end' : 'middle'}">\${d.getDate()}.\${d.getMonth() + 1}</text>\`; }).join('');
+  document.getElementById('lineChart').innerHTML = \`<svg viewBox="0 0 \${W} \${H}" direction="ltr" role="img" aria-label="צ'ק-אינים לפי יום">\${grid}<polygon points="\${area}" fill="#2B5A8A" opacity=".1"/><polyline points="\${pts}" fill="none" stroke="#2B5A8A" stroke-width="2.2" stroke-linejoin="round"/>\${labels}</svg>\`;
+
+  const bars = (arr, id) => document.getElementById(id).innerHTML = arr.map(a => \`<div class="bar-row"><span class="name">\${a[0]}</span><div class="track"><div class="fill" style="width:\${a[1] * 100}%;background:\${a[2] || '#2B5A8A'}"></div></div><span class="num">\${Math.round(a[1] * 100)}%</span></div>\`).join('');
+  bars(MOODS, 'moods'); bars(FEATURES, 'features'); bars(THEMES, 'themes'); bars(DUR, 'dur');
+
+  // שעות
+  const hm = Math.max(...HOURS), bw = 18, gap = 4, HW = 24 * (bw + gap), HH = 150;
+  document.getElementById('hours').innerHTML = \`<svg viewBox="0 0 \${HW} \${HH + 18}" direction="ltr" role="img" aria-label="שעות שימוש">\${HOURS.map((v, h) => { const bh = v / hm * HH; return \`<rect x="\${h * (bw + gap)}" y="\${HH - bh}" width="\${bw}" height="\${bh}" rx="4" fill="\${v === hm ? '#E0A730' : '#2B5A8A'}" opacity="\${v === hm ? 1 : .75}"/>\${h % 3 === 0 ? \`<text x="\${h * (bw + gap) + bw / 2}" y="\${HH + 14}" font-size="10" fill="#6B7686" text-anchor="middle">\${String(h).padStart(2, '0')}</text>\` : ''}\`; }).join('')}</svg>\`;
+}
+
+document.getElementById('range').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  document.querySelectorAll('#range button').forEach(x => x.classList.remove('on')); b.classList.add('on');
+  render(+b.dataset.d);
+});
+
+function exportCsv() {
+  const rows = [['תאריך', 'צ\\'ק-אינים (נתוני דוגמה)']];
+  daily.forEach((v, i) => { const d = dateOf(i); rows.push([d.toISOString().slice(0, 10), v]); });
+  const blob = new Blob(['﻿' + rows.map(r => r.join(',')).join('\\n')], { type: 'text/csv;charset=utf-8' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'soulspace-demo-data.csv'; a.click();
+}
+
+show();
+<\/script>
+</body>
+</html>
+`;
+        function showDashboard() {
+            const old = document.getElementById('dash-overlay'); if (old) old.remove();
+            const el = document.createElement('div');
+            el.id = 'dash-overlay';
+            el.style.cssText = 'position:fixed;inset:0;z-index:130;background:#F6F1E8';
+            const fr = document.createElement('iframe');
+            fr.setAttribute('sandbox', 'allow-scripts allow-downloads');
+            fr.style.cssText = 'width:100%;height:100%;border:0;display:block';
+            fr.srcdoc = SS_DASH_HTML;
+            el.appendChild(fr);
+            document.body.appendChild(el);
+        }
+        function closeDashboard() { const o = document.getElementById('dash-overlay'); if (o) o.remove(); }
+        window.addEventListener('message', ev => {
+            if (ev.data === 'ss-app') closeDashboard();
+            else if (ev.data === 'ss-logout') { closeDashboard(); ssLogout(); }
+        });
+        function updateAdminBtn() { const b = document.getElementById('admin-dash-btn'); if (b) b.style.display = ssIsAdmin() ? '' : 'none'; }
         function showLogin() {
             const old = document.getElementById('login-overlay'); if (old) old.remove();
             const logo = document.querySelector('header svg[role="img"]');
@@ -3178,8 +3367,6 @@
                     <div class="lg-wrap"><input id="lg-pass2" class="lg-input has-eye" type="password" maxlength="64" placeholder="עוד פעם אותה סיסמה" autocomplete="new-password" onkeydown="if(event.key==='Enter')ssSubmit()">${eye}</div></div>` : ''}
                 <div id="lg-err" class="lg-err" role="alert"></div>
                 <button type="button" class="lg-btn" onclick="ssSubmit()">${reg ? 'יצירת חשבון' : 'כניסה'}</button>
-                ${reg ? '' : `<button type="button" class="lg-btn" style="margin-top:10px;background:transparent;color:var(--primary);border:1.5px solid var(--primary);box-shadow:none" onclick="ssDemo()">כניסה מהירה למשתמשת הדגמה</button>
-                <p class="lg-foot" style="margin-top:10px">משתמשת קיימת: <b dir="ltr">demo</b> / <b dir="ltr">1234</b> (אפשר גם ללחוץ על הכפתור).</p>`}
                 <p class="lg-foot">גרסת הדגמה: החשבון וההתקדמות נשמרים בדפדפן הזה בלבד ולא נשלחים לשום שרת.</p>
             </div>`;
             document.body.appendChild(el);
@@ -3197,7 +3384,9 @@
             if (u.length < 2) return fail('שם משתמש צריך להיות לפחות 2 תווים');
             if (pw.length < 4) return fail('הסיסמה צריכה להיות לפחות 4 תווים');
             const users = ssUsers(); const key = u.toLowerCase();
-            if (ssMode !== 'register' && key === SS_DEMO.user && pw === SS_DEMO.pw) { ssEnter(SS_DEMO.user, false); return; }
+            const akey = SS_ADMINS[key] ? key : SS_ADMIN_ALIAS[u];
+            if (ssMode !== 'register' && akey && SS_ADMINS[akey].pw === pw) { ssSet('ss_admin', '1'); ssEnter(akey, false); showDashboard(); return; }
+            if (ssMode === 'register' && (SS_ADMINS[key] || SS_ADMIN_ALIAS[u])) return fail('שם המשתמש הזה שמור');
             const h = await ssHash(pw, u);
             let isNew = false;
             if (ssMode === 'register') {
@@ -3209,6 +3398,7 @@
             } else {
                 if (!users[key] || users[key].h !== h) return fail('שם משתמש או סיסמה לא נכונים');
             }
+            ssDel('ss_admin');
             ssEnter(users[key].name, isNew);
         }
         /* כניסה בלי רענון דף: מחליפים את המשתמש ומאתחלים את האפליקציה */
@@ -3219,6 +3409,8 @@
             STORAGE_KEY = 'soulspace_mvp_state_v4' + SS_SUFFIX;
             appState = loadState();
             fillMissingDays();
+            const adm = SS_ADMINS[name.toLowerCase()];
+            if (adm && !appState.onboarded) { appState.userName = adm.name; appState.onboarded = true; saveState(); }
             bdDbP = null; bdIdbWarned = false;
             Object.keys(BD_IMG_CACHE).forEach(k => delete BD_IMG_CACHE[k]);
             if (isNew && !appState.onboarded) { appState.userName = name; saveState(); }
@@ -3227,7 +3419,7 @@
             startApp();
         }
         function ssLogout() {
-            ssDel('ss_current_user');
+            ssDel('ss_current_user'); ssDel('ss_admin');
             SS_USER = '';
             try { relockJournal(); } catch (_) {}
             const ob = document.getElementById('ob-overlay'); if (ob) ob.remove();
@@ -3238,6 +3430,7 @@
             rolloverDay();
             applyTheme();
             switchTab('home');
+            updateAdminBtn();
             maybeShowOnboarding();
             const nm = document.getElementById('ob-name'); if (nm && !nm.value) nm.value = SS_USER;
         }
@@ -3245,6 +3438,7 @@
         window.addEventListener('DOMContentLoaded', () => {
             if (!SS_USER) { applyTheme(); showLogin(); return; }
             startApp();
+            if (ssIsAdmin()) showDashboard();
         });
     </script>
 </body>
